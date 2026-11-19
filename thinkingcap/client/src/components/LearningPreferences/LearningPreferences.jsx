@@ -18,7 +18,7 @@ const LEVELS = {
 };
 const LEVEL_BARS = { low: 1, medium: 2, high: 3 };
 
-const INTERACTION_TYPES = [
+const LEARNING_ACTIVITES = [
   { id: "guided", icon: HelpCircle, title: "Guided Questions", desc: "Open-ended questions to think through" },
   { id: "practice", icon: PenLine, title: "Practice Problems", desc: "Exercises to apply what you learn" },
   { id: "teachback", icon: Users, title: "Teach-Back Activities", desc: "Explain concepts back to ThinkingCap" },
@@ -116,8 +116,8 @@ export default function LearningPreferences({ value, onChange, collapsed, onTogg
         </div>
         <span className="rail-divider" aria-hidden="true" />
 
-        {/* Interaction types */}
-        {INTERACTION_TYPES.map(({ id, icon: Icon, title }) => (
+        {/* Learning Activities */}
+        {LEARNING_ACTIVITES.map(({ id, icon: Icon, title }) => (
           <button
             key={id}
             className={`rail-btn has-tip ${types[id] ? "is-on" : ""}`}
@@ -190,15 +190,15 @@ export default function LearningPreferences({ value, onChange, collapsed, onTogg
           <p className="lp-note" aria-live="polite">{LEVELS[level]}</p>
         </section>
 
-        {/* Interaction types: the whole card is the switch */}
+        {/* Learning Activities: the whole card is the switch */}
         <section className="lp-section">
           <h3 className="lp-heading">
-            <Brain size={18} /> Interaction Types
+            <Brain size={18} /> Learning Activities
           </h3>
           <p className="lp-hint">Activities ThinkingCap may introduce. You can still request any activity in the chat.</p>
 
           <div className="lp-stack">
-            {INTERACTION_TYPES.map(({ id, icon: Icon, title, desc }) => (
+            {LEARNING_ACTIVITES.map(({ id, icon: Icon, title, desc }) => (
               <div
                 className={`lp-card lp-card-clickable ${types[id] ? "is-selected" : ""}`}
                 key={id}
